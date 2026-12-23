@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>EcoRuta Cúcuta: lo que no recoges, viaja</title>
+<meta name="description" content="Juego educativo en 3D sobre residuos sólidos, ambientado en Cúcuta.">
+<meta name="theme-color" content="#9bd4ec">
+<link rel="icon" href="img/junky_feliz.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="portada">
+  <div class="nube n1" aria-hidden="true"></div><div class="nube n2" aria-hidden="true"></div>
+  <div class="portada-texto">
+    <h1>EcoRuta <span>Cúcuta</span></h1>
+    <p class="lema">Lo que no recoges, viaja.</p>
+    <p>Un juego en 3D para separar residuos y seguirles la pista por la ciudad.</p>
+    <a class="boton" href="juego.html">Jugar</a>
+    <p class="nota solo-dedo">Pon el teléfono de lado. Se juega con los dedos.</p>
+  </div>
+  <div class="calle" aria-hidden="true">
+    <i class="capa lejos"></i><i class="capa cerros"></i><i class="capa casas"></i><i class="capa piso"></i><i class="capa acera"></i>
+    <div class="camion"><img src="img/carga_camion.webp" alt=""><b style="left:8.9%"></b><b style="left:37.7%"></b><b style="left:70.5%"></b></div>
+  </div>
+</header>
+
+<main id="viaje">
+  <div class="corriente" aria-hidden="true"></div>
+  <button id="botella" type="button" aria-label="Recoger la botella de la cinta roja"><img src="img/i_botella_cinta.webp" alt=""></button>
+  <p id="aviso" role="status"></p>
+
+  <section class="tramo intro">
+    <h2>Sigue la botella</h2>
+    <p>Doña Nubia, recicladora de oficio, le amarró una cinta roja para saber hasta dónde llega. Baja con ella, o tócala para recogerla.</p>
+  </section>
+  <section class="tramo patio">
+    <img src="img/patio.webp" width="1280" height="560" alt="Doña Nubia, con sombrero y chaleco verde, en el patio del colegio">
+    <div><h2>El patio del colegio</h2><p>Aquí empiezas. Doña Nubia te enseña a lavar, preparar y separar antes de salir a la calle.</p></div>
+  </section>
+  <section class="tramo avenida">
+    <img src="img/avenida.webp" width="1280" height="670" loading="lazy" alt="La Avenida 0 del juego, con las tres canecas y los locales">
+    <div><h2>Avenida 0</h2><p>Se acerca un aguacero y el camión no llega. Lo que quede en la calle se lo lleva el agua.</p></div>
+  </section>
+  <section class="tramo canal">
+    <img src="img/canal.webp" width="1280" height="555" loading="lazy" alt="El Canal Bogotá del juego, con basura represando el agua">
+    <div><h2>Canal Bogotá</h2><p>Al otro día encuentras aquí lo mismo que se te escapó en la avenida. Abre los tapones antes de la creciente.</p></div>
+  </section>
+  <section class="tramo rio">
+    <img src="img/malecon.webp" width="1280" height="670" loading="lazy" alt="Vista del malecón y el río Pamplonita en el juego">
+    <div><h2>Malecón del río Pamplonita</h2><p>Última parada. Arma equipos con los vecinos, usa la red y mira cómo se aclara el agua.</p></div>
+  </section>
+</main>
+
+<section class="canecas">
+  <h2>¿En cuál caneca va?</h2>
+  <ul>
+    <li><img src="img/caneca_blanca.webp" width="400" height="440" loading="lazy" alt=""><h3>Blanca</h3><p>Lo que se aprovecha, limpio y seco: botellas, latas, cartón, papel y vidrio.</p></li>
+    <li><img src="img/caneca_negra.webp" width="400" height="440" loading="lazy" alt=""><h3>Negra</h3><p>Lo que no se aprovecha: servilletas usadas, icopor y empaques de paquete.</p></li>
+    <li><img src="img/caneca_verde.webp" width="400" height="440" loading="lazy" alt=""><h3>Verde</h3><p>Los orgánicos: cáscaras de fruta y restos de comida.</p></li>
+  </ul>
+  <p class="nota">Son los colores de la Resolución 2184 de 2019. Las pilas no van en ninguna: tienen su propio punto de entrega.</p>
+</section>
+
+<section class="controles">
+  <div class="solo-dedo">
+    <h2>Con los dedos</h2>
+    <dl>
+      <dt>Lado izquierdo</dt><dd>Arrastra para caminar. A fondo, corres.</dd>
+      <dt>Lado derecho</dt><dd>Arrastra para mirar alrededor.</dd>
+      <dt>Botones E, Q y F</dt><dd>Aparecen con lo que puedes hacer en ese momento.</dd>
+    </dl>
+  </div>
+  <div class="solo-raton">
+    <h2>Con teclado y ratón</h2>
+    <dl>
+      <dt>W A S D</dt><dd>Caminar. Con Shift, corres.</dd>
+      <dt>Ratón</dt><dd>Mirar alrededor.</dd>
+      <dt>E y Q</dt><dd>Recoger o poner, y preparar el residuo.</dd>
+      <dt>Esc</dt><dd>Pausa.</dd>
+    </dl>
+    <figure id="qr" hidden><img src="qr.svg" alt="Código QR con la dirección de esta página"><figcaption>Ábrelo en tu teléfono, conectado al mismo Wi-Fi: <b></b></figcaption></figure>
+  </div>
+</section>
+
+<section class="cierre">
+  <h2>La lluvia no limpia.<br>Limpiamos nosotros.</h2>
+  <a class="boton" href="juego.html">Jugar</a>
+</section>
+
+<footer>
+  <p>Proyecto educativo sobre residuos sólidos en Cúcuta. Los personajes y los locales son inventados.</p>
+  <p>Los personajes principales se generaron con inteligencia artificial (Hunyuan 3D) y se terminaron a mano. Animaciones: Quaternius (CC0). Interfaz: Cozy Desk UI, de WerTer. Letras: Titan One y Fredoka (SIL OFL).</p>
+</footer>
+<script src="pagina.js"></script>
+</body>
+</html>

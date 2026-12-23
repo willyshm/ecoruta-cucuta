@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Jugar EcoRuta Cúcuta</title>
+<link rel="icon" href="img/junky_feliz.png">
+<link rel="stylesheet" href="juego.css">
+</head>
+<body>
+<canvas id="unity-canvas" tabindex="-1"></canvas>
+
+<main id="pregunta">
+  <h1>¿Dónde vas a jugar?</h1>
+  <div class="opciones">
+    <button data-equipo="telefono">
+      <svg viewBox="0 0 120 80" aria-hidden="true"><rect x="8" y="14" width="104" height="52" rx="9"/><circle cx="33" cy="46" r="10"/><circle cx="88" cy="46" r="8" class="lleno"/></svg>
+      <b>Teléfono o tableta</b>
+      <span>Con los dedos: los controles salen en la pantalla.</span>
+      <em hidden>Parece que estás aquí</em>
+    </button>
+    <button data-equipo="computador">
+      <svg viewBox="0 0 120 80" aria-hidden="true"><rect x="22" y="8" width="76" height="46" rx="6"/><path d="M10 68h100"/><path d="M48 54v14M72 54v14"/></svg>
+      <b>Computador</b>
+      <span>Con teclado y ratón.</span>
+      <em hidden>Parece que estás aquí</em>
+    </button>
+  </div>
+  <a href="./">Volver a la página</a>
+</main>
+
+<div id="carga" hidden>
+  <img src="img/junky_feliz.png" width="96" alt="">
+  <h2>EcoRuta Cúcuta</h2>
+  <p id="texto" role="status">Descargando el juego…</p>
+  <div id="barra" role="progressbar" aria-label="Descarga" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+  <a href="./">Volver a la página</a>
+</div>
+<div id="girar"><p>Pon el teléfono de lado para jugar.</p></div>
+<script src="juego.js"></script>
+</body>
+</html>
