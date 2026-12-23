@@ -22,6 +22,17 @@ async function empezar(telefono) {
 }
 
 // ---------- Cargar ----------
+// La primera descarga tarda: Doña Nubia cuenta un dato distinto cada nueve segundos
+const datos = [
+  'la botella que cae en la Avenida 0 puede terminar en el río Pamplonita. La lluvia la lleva.',
+  'aplastar botellas, latas y cajas hace que ocupen mucho menos espacio en la caneca y en el camión.',
+  'un envase sucio daña a los demás. Vaciarlo y enjuagarlo lo vuelve aprovechable otra vez.',
+  'las pilas no van en ninguna caneca: tienen metales que contaminan. Llévalas a un punto posconsumo.',
+  'el papel y el cartón solo se aprovechan si están secos. Mojados o con grasa ya no sirven.',
+  'las cáscaras y los restos de fruta van en la caneca verde. ¡Se vuelven abono!'
+];
+let dato = 0;
+const contar = () => { $('#dato span').textContent = datos[dato++ % datos.length]; };
 // Servidores como GitHub Pages entregan los .gz sin avisar que vienen comprimidos
 // (falta Content-Encoding). En ese caso se descomprimen aquí, a medida que llegan
 const pedir = window.fetch.bind(window);
@@ -36,6 +47,8 @@ window.fetch = async (url, op) => {
 
 function falla(m) { texto.textContent = m; barra.hidden = true; $('#carga').hidden = false; }
 async function cargar(telefono) {
+  contar();
+  const turno = setInterval(contar, 9000);
   const base = 'juego/Build/juego';
   let motor;
   try {
@@ -60,6 +73,7 @@ async function cargar(telefono) {
     juego = window.juego = i;
     decir(telefono ? 'Activar' : 'Computador');
     if (new URLSearchParams(location.search).has('fps')) decir('VerCuadros'); // juego.html?fps
+    clearInterval(turno);
     $('#carga').hidden = true;
     lienzo.focus();
   }).catch(e => falla('Este navegador no pudo abrir el juego. Prueba con Chrome o Safari actualizado. (' + e + ')'));

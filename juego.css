@@ -22,6 +22,11 @@ h1,h2{font:400 clamp(1.6rem,min(7vw,8vh),3rem)/1.05 Titan,sans-serif;color:#b843
 #carga p{margin:0;max-width:40ch}
 #barra{width:min(70vw,340px);height:16px;border-radius:9px;background:#38241a33;overflow:hidden}
 #barra i{display:block;height:100%;width:0;background:#4e9b47;border-radius:9px}
+#carga h2 img{display:block;width:min(74vw,46vh,360px);height:auto}
+#dato{display:flex;align-items:center;gap:14px;width:min(520px,100%);min-height:118px;padding:12px 18px 12px 12px;border:3px solid #38241a;border-radius:18px;background:#fff9ec;box-shadow:0 6px 0 #38241a;text-align:left}
+#dato img{flex:none}
+#dato b{color:#8d3216}
+@media (max-height:420px){#dato{min-height:0;padding-block:6px}#dato img{width:70px;height:auto}#carga h2 img{width:34vh}}
 main a,#carga a{color:inherit;font-size:.95rem;padding:8px}
 #girar{position:absolute;inset:0;display:none;place-content:center;background:#b8431f;color:#fff9ec;font-size:1.4rem;text-align:center;padding:2rem}
 @media (orientation:portrait){.telefono #girar{display:grid}}
