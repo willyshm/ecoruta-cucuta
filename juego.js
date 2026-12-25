@@ -37,13 +37,44 @@ const contar = () => { $('#dato span').textContent = datos[dato++ % datos.length
 // (falta Content-Encoding). En ese caso se descomprimen aquí, a medida que llegan
 const pedir = window.fetch.bind(window);
 window.fetch = async (url, op) => {
-  const r = await pedir(url, op), ruta = String(url.url || url).split('?')[0];
-  if (!r.ok || !r.body || !ruta.endsWith('.gz') || r.headers.get('Content-Encoding')) return r;
+  const ruta = String(url.url || url).split('?')[0];
+  if (!ruta.endsWith('.gz')) return pedir(url, op);
+  const r = await conGuardado(ruta, op);
+  if (!r.ok || !r.body || r.headers.get('Content-Encoding')) return r;
   const h = new Headers(r.headers);
   h.set('Content-Encoding', 'gzip');
   h.set('Content-Type', ruta.endsWith('.wasm.gz') ? 'application/wasm' : ruta.endsWith('.js.gz') ? 'text/javascript' : 'application/octet-stream');
   return new Response(r.body.pipeThrough(new DecompressionStream('gzip')), { status: r.status, headers: h });
 };
+
+// ---------- La segunda visita ----------
+// El juego pesa unos 100 MB: queda guardado en el navegador y no se vuelve a bajar. Cada vez se pregunta al
+// servidor si hay una versión nueva (son unos pocos bytes). Solo funciona en https o en este mismo equipo;
+// si el navegador no deja guardar, o no hay espacio, se descarga como siempre
+const huella = r => r.headers.get('ETag') || (r.headers.get('Last-Modified') || '') + '/' + (r.headers.get('Content-Length') || '');
+async function conGuardado(ruta, op) {
+  let caja, guardado;
+  try { caja = await caches.open('ecoruta-juego'); guardado = await caja.match(ruta); } catch { return pedir(ruta, op); }
+  if (guardado) {
+    let hoy = null;
+    try { hoy = await pedir(ruta, { method: 'HEAD', cache: 'no-cache' }); } catch { /* sin conexión: sirve el guardado */ }
+    if (!hoy || !hoy.ok || huella(hoy) === guardado.headers.get('X-Huella')) {
+      texto.textContent = 'Abriendo el juego…';
+      return guardado;
+    }
+  }
+  // no-cache: si hay versión nueva, que ninguno de los archivos salga del caché común del navegador
+  const r = await pedir(ruta, { ...op, cache: 'no-cache' });
+  if (r.ok && r.body) {
+    const [uno, otro] = r.body.tee();
+    const h = new Headers(r.headers);
+    h.set('X-Huella', huella(r));
+    // Si la descarga se corta, put falla y no queda nada a medias
+    caja.put(ruta, new Response(otro, { status: 200, headers: h })).catch(e => console.warn('No se guardó para la próxima:', e.message));
+    return new Response(uno, { status: r.status, headers: r.headers });
+  }
+  return r;
+}
 
 function falla(m) { texto.textContent = m; barra.hidden = true; $('#carga').hidden = false; }
 async function cargar(telefono) {
