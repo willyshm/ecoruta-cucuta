@@ -27,14 +27,14 @@
 <header class="barra">
   <a class="marca" href="#inicio" aria-label="EcoRuta Cúcuta, inicio"><img src="img/icono.svg" width="48" height="48" alt=""></a>
   <nav class="enlaces" aria-label="Principal">
-    <a href="#recorrido">El recorrido</a><a href="#personajes">Personajes</a><a href="#canecas">Canecas</a><a href="#controles">Controles</a>
+    <a href="#recorrido">El recorrido</a><a href="#personajes">Personajes</a><a href="#canecas">Canecas</a><a href="#ranking" hidden>Ranking</a><a href="#controles">Controles</a>
     <a class="boton chico" href="juego.html">Jugar</a>
   </nav>
   <button class="abrir" type="button" aria-label="Abrir el menú" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 </header>
 <dialog id="menu" aria-label="Menú">
   <div class="menu-alto"><img src="img/icono.svg" width="48" height="48" alt=""><button class="cerrar" type="button" aria-label="Cerrar el menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
-  <nav aria-label="Menú"><a href="#recorrido">El recorrido</a><a href="#personajes">Personajes</a><a href="#canecas">Canecas</a><a href="#controles">Controles</a></nav>
+  <nav aria-label="Menú"><a href="#recorrido">El recorrido</a><a href="#personajes">Personajes</a><a href="#canecas">Canecas</a><a href="#ranking" hidden>Ranking</a><a href="#controles">Controles</a></nav>
   <a class="boton" href="juego.html">Jugar ahora</a>
 </dialog>
 
@@ -105,6 +105,19 @@
   </div>
 </section>
 
+<section class="ancho seccion" id="ranking" hidden>
+  <div class="ranking-alto">
+    <div><h2>Ranking de EcoRuta</h2><p class="entrada">Quienes mejor separan en los tres niveles. Con los mismos puntos, va primero quien usó menos tiempo.</p></div>
+    <form><label for="grupo">Ver solo un grupo</label><input id="grupo" name="grupo" maxlength="6" placeholder="10A" autocomplete="off" required><button class="boton chico">Ver</button><button class="boton chico claro" type="reset" hidden>Ver todos</button></form>
+  </div>
+  <p class="estado" role="status"></p>
+  <table class="tabla" hidden>
+    <thead><tr><th scope="col">Puesto</th><th scope="col" class="apodo">Apodo</th><th scope="col">Grupo</th><th scope="col">Puntos</th><th scope="col" class="niveles">Niveles</th><th scope="col">Tiempo</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p class="nota">Los apodos son inventados: aquí no hay nombres de verdad. Para salir en la tabla, abre «Ranking» en el menú del juego y toca «Publicar en la web». De ahí también te puedes quitar.</p>
+</section>
+
 <section class="ancho seccion" id="controles">
   <h2>Juega donde quieras</h2>
   <div class="controles">
@@ -147,5 +160,6 @@
 </footer>
 <div id="aviso" role="status"><img src="img/nubia_feliz.svg" width="92" height="81" alt="Doña Nubia"><p></p></div>
 <script src="pagina.js"></script>
+<script type="module" src="ranking.js"></script>
 </body>
 </html>

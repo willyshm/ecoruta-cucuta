@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Cuidar el ranking · EcoRuta Cúcuta</title>
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+<header class="barra baja"><a class="marca" href="./" aria-label="Volver a la página"><img src="img/icono.svg" width="48" height="48" alt=""></a><button id="salir" class="boton chico claro" type="button" hidden>Salir</button></header>
+<main class="ancho seccion">
+  <h1>Cuidar el ranking</h1>
+  <p id="mensaje" class="estado" role="status">Abriendo…</p>
+
+  <section id="entrada" hidden>
+    <p class="entrada">Esta parte es solo para el responsable de EcoRuta. Si juegas, no tienes que entrar aquí.</p>
+    <button id="entrar" class="boton" type="button">Entrar con Google</button>
+  </section>
+
+  <section id="ajena" hidden>
+    <p class="entrada">Esta cuenta no cuida el ranking.</p>
+    <p>¿Eres el responsable? En Firebase, crea un documento en la colección <b>admins</b> con este código como nombre. Después recarga esta página.</p>
+    <p class="codigo"><code></code><button class="boton chico claro" type="button">Copiar</button></p>
+  </section>
+
+  <section id="panel" hidden>
+    <div class="vistas" role="group" aria-label="Qué puestos ver">
+      <button type="button" data-ver="espera">Por aprobar</button><button type="button" data-ver="visible">En la web</button><button type="button" data-ver="quitado">Quitados</button>
+    </div>
+    <p id="explica"></p>
+    <p id="vacio" class="estado" hidden></p>
+    <ul id="lista"></ul>
+  </section>
+</main>
+<dialog id="cambiar" aria-labelledby="t-cambiar"><form method="dialog">
+  <h2 id="t-cambiar">Cambiar el apodo</h2>
+  <label>Apodo<input class="casilla" name="apodo" maxlength="16" autocomplete="off"></label>
+  <label>Grupo<input class="casilla" name="grupo" maxlength="5" autocomplete="off"></label>
+  <p class="falta" role="alert"></p>
+  <p class="botones"><button class="boton chico claro" value="no" type="button">Cancelar</button><button class="boton chico" value="si">Guardar</button></p>
+</form></dialog>
+<dialog id="borrar" aria-labelledby="t-borrar"><form method="dialog">
+  <h2 id="t-borrar">¿Borrar para siempre?</h2>
+  <p></p>
+  <p class="botones"><button class="boton chico claro" value="no" autofocus>Cancelar</button><button class="boton chico" value="si">Borrar</button></p>
+</form></dialog>
+<script type="module" src="admin.js"></script>
+</body>
+</html>
