@@ -20,6 +20,7 @@
 .admin dialog{width:min(460px,calc(100vw - 32px));padding:28px;border:3px solid var(--tinta);border-radius:20px;background:var(--papel);color:var(--tinta)}
 .admin dialog::backdrop{background:#38241a99}
 .admin dialog h2{font-size:1.75rem}
+.admin dialog .boton{display:inline-flex;width:auto} /* la portada esconde el segundo botón en el celular; aquí es «Cancelar» */
 .admin dialog label{display:block;margin-top:16px}.admin dialog h2+p{margin-top:12px}
 .admin [name=grupo]{text-transform:uppercase}
 #agregar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:20px}#agregar label{flex:0 1 460px}#agregar .casilla{margin-top:6px}#agregar .falta{flex-basis:100%;margin-top:0}
