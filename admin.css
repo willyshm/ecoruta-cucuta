@@ -22,5 +22,7 @@
 .admin dialog h2{font-size:1.75rem}
 .admin dialog label{display:block;margin-top:16px}.admin dialog h2+p{margin-top:12px}
 .admin [name=grupo]{text-transform:uppercase}
+#agregar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:20px}#agregar label{flex:0 1 460px}#agregar .casilla{margin-top:6px}#agregar .falta{flex-basis:100%;margin-top:0}
+#agregar .boton{margin-bottom:5px}
 .falta{margin-top:12px;color:#a02c17}.falta:empty{display:none}
 @media (max-width:760px){#lista li{grid-template-columns:1fr}}

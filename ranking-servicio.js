@@ -16,14 +16,19 @@ async function pedir(ruta, cuerpo, ficha) {
 }
 const suelto = d => Object.fromEntries(Object.entries(d.fields).map(([k, v]) => [k, 'integerValue' in v ? +v.integerValue : Object.values(v)[0]]));
 
-/** Los puestos que cumplen lo que se pide: { estado: 'visible', grupo: '10A' }. */
+/** Los puestos que cumplen lo que se pide: { estado: 'visible', colegio: '…', grupo: '10A' }. */
 export async function consultar(igual, { ordenados = false, limite = 50, ficha } = {}) {
   const filters = Object.entries(igual).map(([k, v]) => ({ fieldFilter: { field: { fieldPath: k }, op: 'EQUAL', value: { stringValue: v } } }));
   const q = { from: [{ collectionId: 'puestos' }], where: filters.length === 1 ? filters[0] : { compositeFilter: { op: 'AND', filters } }, limit: limite };
   if (ordenados) q.orderBy = [{ field: { fieldPath: 'puntos' }, direction: 'DESCENDING' }, { field: { fieldPath: 'segundos' }, direction: 'ASCENDING' }];
   return (await pedir(':runQuery', { structuredQuery: q }, ficha)).filter(x => x.document).map(x => ({ id: x.document.name.split('/').pop(), ...suelto(x.document) }));
 }
-/** Solo para el responsable: cambia el apodo, el grupo o el estado. */
+/** La lista de colegios que maneja el responsable. Vacía si todavía no la ha hecho. */
+export const colegios = () => pedir('/ajustes/colegios').then(d => (d.fields.lista.arrayValue.values || []).map(v => v.stringValue), e => { if (e.codigo === 404) return []; throw e; });
+export const guardarColegios = (lista, ficha) => pedir(':commit', { writes: [{
+  update: { name: carpeta + '/ajustes/colegios', fields: { lista: { arrayValue: { values: lista.map(v => ({ stringValue: v })) } } } }
+}] }, ficha);
+/** Solo para el responsable: cambia el apodo, el grupo, el colegio o el estado. */
 export const cambiar = (id, datos, ficha) => pedir(':commit', { writes: [{
   update: { name: `${carpeta}/puestos/${id}`, fields: Object.fromEntries(Object.entries(datos).map(([k, v]) => [k, { stringValue: v }])) },
   updateMask: { fieldPaths: Object.keys(datos) }, currentDocument: { exists: true }

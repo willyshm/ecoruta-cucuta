@@ -1,5 +1,5 @@
 // La administración del ranking. Quién manda no se decide aquí: lo deciden las reglas del servicio (firestore.rules)
-import { C, encendido, consultar, cambiar, borrar, esAdmin, tiempo, grupoLimpio } from './ranking-servicio.js';
+import { C, encendido, consultar, cambiar, borrar, esAdmin, colegios, guardarColegios, tiempo, grupoLimpio } from './ranking-servicio.js';
 const $ = s => document.querySelector(s), mensaje = $('#mensaje'), lista = $('#lista');
 const decir = t => { mensaje.textContent = t; mensaje.hidden = !t; };
 const mostrar = id => ['entrada', 'ajena', 'panel'].forEach(x => { $('#' + x).hidden = x !== id; });
@@ -56,15 +56,19 @@ $('#ajena button').onclick = async e => { await navigator.clipboard.writeText($(
 const vistas = {
   espera: ['Apodos escritos a mano. Nadie los ve hasta que los apruebes.', 'No hay nada por aprobar.'],
   visible: ['Lo que cualquiera ve en la página. Si quitas a alguien, no puede volver solo.', 'Todavía no hay nadie en la web.'],
-  quitado: ['Nadie los ve. Los puedes volver a poner o borrar para siempre.', 'No has quitado a nadie.']
+  quitado: ['Nadie los ve. Los puedes volver a poner o borrar para siempre.', 'No has quitado a nadie.'],
+  colegios: ['Los que se pueden escoger en el juego. Escríbelos cortos, como quieres que se lean en la tabla: máximo 40 letras.', 'Todavía no hay colegios. Agrega el primero.']
 };
 const TOPE = 200;
-let actual = 'espera';
+let actual = 'espera', losColegios = [];
 async function ver(estado) {
   actual = estado;
   document.querySelectorAll('[data-ver]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ver === estado));
-  $('#explica').textContent = vistas[estado][0]; $('#vacio').hidden = true; lista.replaceChildren(); decir('Trayendo la lista…');
+  $('#explica').textContent = vistas[estado][0]; $('#vacio').hidden = true; $('#agregar').hidden = estado !== 'colegios'; lista.replaceChildren(); decir('Trayendo la lista…');
   try {
+    losColegios = await colegios();
+    if (actual !== estado) return;
+    if (estado === 'colegios') { decir(''); return pintarColegios(); }
     const puestos = await consultar({ estado }, { limite: TOPE, ficha: await ficha() });
     if (actual !== estado) return;
     decir(puestos.length === TOPE ? `Aquí salen ${TOPE}. Hay más: aparecen cuando revises estos.` : '');
@@ -81,7 +85,7 @@ function fila(p) {
   const pintar = () => {
     h.textContent = p.apodo;
     acciones.querySelectorAll('button').forEach(b => b.setAttribute('aria-label', `${b.textContent} a ${p.apodo}`));
-    d.textContent = [p.grupo ? 'Grupo ' + p.grupo : 'Sin grupo', p.puntos + ' puntos', p.niveles + ' de 3 niveles', tiempo(p.segundos), new Date(p.fecha).toLocaleDateString('es-CO', { day: 'numeric', month: 'short', year: 'numeric' })].join(' · ');
+    d.textContent = [p.colegio || 'Sin colegio', p.grupo ? 'Grupo ' + p.grupo : 'Sin grupo', p.puntos + ' puntos', p.niveles + ' de 3 niveles', tiempo(p.segundos), new Date(p.fecha).toLocaleDateString('es-CO', { day: 'numeric', month: 'short', year: 'numeric' })].join(' · ');
   };
   const boton = (texto, hacer, claro = true) => {
     const b = document.createElement('button');
@@ -95,7 +99,7 @@ function fila(p) {
   };
   const pasar = estado => async () => { await cambiar(p.id, { estado }, await ficha()); li.remove(); contar(); };
   const corregir = async () => { const n = await preguntarApodo(p); if (n) { await cambiar(p.id, n, await ficha()); Object.assign(p, n); pintar(); } };
-  const quitarDelTodo = async () => { if (await seguro(p)) { await borrar(p.id, await ficha()); li.remove(); contar(); } };
+  const quitarDelTodo = async () => { if (await seguro('¿Borrar para siempre?', `«${p.apodo}» sale del servicio y no se puede recuperar.`, 'Borrar')) { await borrar(p.id, await ficha()); li.remove(); contar(); } };
   acciones.append(...(actual === 'espera' ? [boton('Aprobar', pasar('visible'), false), boton('Cambiar', corregir), boton('Quitar', pasar('quitado'))]
     : actual === 'visible' ? [boton('Cambiar', corregir), boton('Quitar', pasar('quitado'))]
     : [boton('Poner otra vez', pasar('visible'), false), boton('Borrar', quitarDelTodo)]));
@@ -103,25 +107,59 @@ function fila(p) {
   return li;
 }
 
+// ---------- Los colegios ----------
+const igual = (a, b) => a.localeCompare(b, 'es', { sensitivity: 'base' }) === 0; // sin mirar tildes ni mayúsculas
+function pintarColegios() {
+  lista.replaceChildren(...losColegios.map(c => {
+    const li = document.createElement('li'), h = document.createElement('h3'), b = document.createElement('button');
+    h.textContent = c; b.type = 'button'; b.className = 'boton chico claro'; b.textContent = 'Quitar'; b.setAttribute('aria-label', 'Quitar ' + c);
+    b.onclick = async () => { if (await seguro('¿Quitarlo de la lista?', `Nadie más podrá escoger «${c}». Los puestos que ya lo tienen lo conservan.`, 'Quitar')) conLista(v => v.filter(x => x !== c)); };
+    li.append(h, b); return li;
+  }));
+  contar();
+}
+/** Se parte siempre de la lista que hay en el servicio, por si está abierta en otra pestaña. */
+async function conLista(hacer) {
+  try {
+    decir('');
+    const nueva = hacer(await colegios()).sort((a, b) => a.localeCompare(b, 'es', { numeric: true }));
+    await guardarColegios(nueva, await ficha());
+    losColegios = nueva; if (actual === 'colegios') pintarColegios();
+    return true;
+  } catch (e) { fallo(e); return false; }
+}
+$('#agregar').onsubmit = async e => {
+  e.preventDefault();
+  const f = e.target, nombre = f.nombre.value.trim().replace(/\s+/g, ' '), falta = f.querySelector('.falta');
+  falta.textContent = nombre.length < 3 ? 'Escribe el nombre del colegio.' : losColegios.some(c => igual(c, nombre)) ? 'Ese colegio ya está en la lista.' : losColegios.length >= 200 ? 'La lista ya tiene 200 colegios, que es lo máximo.' : '';
+  if (falta.textContent) return;
+  const b = f.querySelector('button'); b.disabled = true;
+  if (await conLista(v => v.some(c => igual(c, nombre)) ? v : [...v, nombre])) f.reset();
+  b.disabled = false; f.nombre.focus();
+};
+
 // ---------- Las preguntas ----------
 function preguntarApodo(p) {
   const d = $('#cambiar'), f = d.querySelector('form'), falta = d.querySelector('.falta');
   f.apodo.value = p.apodo; f.grupo.value = p.grupo; falta.textContent = '';
+  // Si el suyo ya no está en la lista, se le puede dejar
+  f.colegio.replaceChildren(new Option('Sin colegio', ''), ...[...new Set([...losColegios, p.colegio])].filter(Boolean).map(c => new Option(c, c)));
+  f.colegio.value = p.colegio;
   return new Promise(listo => {
     f.querySelector('[value=no]').onclick = () => d.close();
     f.onsubmit = e => {
       // Lo mismo que piden las reglas del servicio
       const apodo = f.apodo.value.trim().replace(/ +/g, ' '), grupo = grupoLimpio(f.grupo.value);
       const mal = apodo.length < 3 ? 'Escribe al menos 3 letras.' : !/^[0-9A-Za-zÀ-ÖØ-öø-ɏ][0-9A-Za-zÀ-ÖØ-öø-ɏ -]*$/.test(apodo) ? 'Usa solo letras, números y guiones.' : (apodo.match(/\d/g) || []).length > 3 ? 'Máximo 3 números: que no parezca un teléfono.' : '';
-      if (mal) { e.preventDefault(); falta.textContent = mal; } else listo({ apodo, grupo });
+      if (mal) { e.preventDefault(); falta.textContent = mal; } else listo({ apodo, grupo, colegio: f.colegio.value });
     };
     d.onclose = () => listo(null); // si ya se guardó, esto no cambia nada
     d.showModal();
   });
 }
-function seguro(p) {
+function seguro(titulo, texto, boton) {
   const d = $('#borrar');
-  d.querySelector('p').textContent = `«${p.apodo}» sale del servicio y no se puede recuperar.`;
+  d.querySelector('h2').textContent = titulo; d.querySelector('p').textContent = texto; d.querySelector('[value=si]').textContent = boton;
   return new Promise(listo => { d.returnValue = 'no'; d.onclose = () => listo(d.returnValue === 'si'); d.showModal(); });
 }
 

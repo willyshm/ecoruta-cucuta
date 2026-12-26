@@ -28,24 +28,26 @@
 
   <section id="panel" hidden>
     <div class="vistas" role="group" aria-label="Qué puestos ver">
-      <button type="button" data-ver="espera">Por aprobar</button><button type="button" data-ver="visible">En la web</button><button type="button" data-ver="quitado">Quitados</button>
+      <button type="button" data-ver="espera">Por aprobar</button><button type="button" data-ver="visible">En la web</button><button type="button" data-ver="quitado">Quitados</button><button type="button" data-ver="colegios">Colegios</button>
     </div>
     <p id="explica"></p>
+    <form id="agregar" hidden><label>Nombre del colegio<input class="casilla" name="nombre" maxlength="40" autocomplete="off" required></label><button class="boton chico">Agregar</button><p class="falta" role="alert"></p></form>
     <p id="vacio" class="estado" hidden></p>
     <ul id="lista"></ul>
   </section>
 </main>
 <dialog id="cambiar" aria-labelledby="t-cambiar"><form method="dialog">
-  <h2 id="t-cambiar">Cambiar el apodo</h2>
+  <h2 id="t-cambiar">Cambiar los datos</h2>
   <label>Apodo<input class="casilla" name="apodo" maxlength="16" autocomplete="off"></label>
   <label>Grupo<input class="casilla" name="grupo" maxlength="5" autocomplete="off"></label>
+  <label>Colegio<select class="casilla" name="colegio"></select></label>
   <p class="falta" role="alert"></p>
   <p class="botones"><button class="boton chico claro" value="no" type="button">Cancelar</button><button class="boton chico" value="si">Guardar</button></p>
 </form></dialog>
 <dialog id="borrar" aria-labelledby="t-borrar"><form method="dialog">
-  <h2 id="t-borrar">¿Borrar para siempre?</h2>
+  <h2 id="t-borrar"></h2>
   <p></p>
-  <p class="botones"><button class="boton chico claro" value="no" autofocus>Cancelar</button><button class="boton chico" value="si">Borrar</button></p>
+  <p class="botones"><button class="boton chico claro" value="no" autofocus>Cancelar</button><button class="boton chico" value="si"></button></p>
 </form></dialog>
 <script type="module" src="admin.js"></script>
 </body>
